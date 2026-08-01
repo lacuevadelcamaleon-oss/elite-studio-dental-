@@ -5,20 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elite Studio Dental | Odontología Estética y Restauradora</title>
     <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-light: #f8fafc;
+            --bg-light: #f4f8f7;
             --white: #ffffff;
-            --primary: #1e5a52; /* Verde bosque / teal corporativo */
-            --primary-dark: #143d37;
-            --accent: #52a396;
-            --text-dark: #1e293b;
-            --text-gray: #64748b;
-            --border-color: #e2e8f0;
-            --transition: all 0.3s ease;
+            --primary: #124e46; /* Verde bosque profundo y elegante */
+            --primary-dark: #0a332e;
+            --accent: #20c997; /* Verde esmeralda de alta conversión */
+            --accent-hover: #17a075;
+            --whatsapp: #25D366;
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --border-color: #d1dedb;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-subtle: 0 10px 30px rgba(18, 78, 70, 0.06);
+            --shadow-hover: 0 20px 40px rgba(18, 78, 70, 0.12);
         }
 
         * {
@@ -51,8 +55,8 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
             z-index: 1000;
             border-bottom: 1px solid var(--border-color);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
@@ -80,8 +84,8 @@
 
         .logo span {
             color: var(--accent);
-            font-weight: 500;
-            font-size: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
             border-left: 2px solid var(--border-color);
             padding-left: 10px;
         }
@@ -106,16 +110,19 @@
         }
 
         .nav-cta {
-            background-color: var(--primary);
+            background-color: var(--whatsapp);
             color: white !important;
-            padding: 10px 20px;
+            padding: 10px 22px;
             border-radius: 50px;
             font-weight: 700 !important;
-            box-shadow: 0 4px 15px rgba(30, 90, 82, 0.25);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .nav-cta:hover {
-            background-color: var(--primary-dark);
+            background-color: #1ebe57;
             transform: translateY(-2px);
         }
 
@@ -129,11 +136,10 @@
         /* ===== HERO SECTION ===== */
         .hero {
             min-height: 95vh;
-            background: linear-gradient(135deg, rgba(240, 249, 248, 0.95), rgba(255, 255, 255, 0.98)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            background: linear-gradient(135deg, rgba(230, 243, 241, 0.9), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             display: flex;
             align-items: center;
-            padding: 120px 20px 80px 20px;
-            position: relative;
+            padding: 130px 20px 80px 20px;
         }
 
         .hero-grid {
@@ -146,7 +152,7 @@
         }
 
         .hero-content h1 {
-            font-size: 3.5rem;
+            font-size: 3.4rem;
             font-weight: 800;
             line-height: 1.15;
             margin-bottom: 20px;
@@ -155,7 +161,7 @@
 
         .hero-content h1 span {
             color: var(--primary);
-            background: linear-gradient(90deg, var(--primary), var(--accent));
+            background: linear-gradient(90deg, var(--primary), var(--accent-hover));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -167,7 +173,7 @@
         }
 
         .badge-tag {
-            background: rgba(30, 90, 82, 0.1);
+            background: rgba(18, 78, 70, 0.08);
             color: var(--primary);
             padding: 8px 18px;
             border-radius: 30px;
@@ -177,17 +183,18 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 20px;
-            border: 1px solid rgba(30, 90, 82, 0.2);
+            border: 1px solid rgba(18, 78, 70, 0.15);
         }
 
         .hero-btns {
             display: flex;
             gap: 15px;
             flex-wrap: wrap;
+            margin-bottom: 30px;
         }
 
         .btn {
-            padding: 14px 28px;
+            padding: 16px 30px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
@@ -195,18 +202,21 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
         }
 
-        .btn-primary {
-            background-color: var(--primary);
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
             color: white;
-            box-shadow: 0 4px 20px rgba(30, 90, 82, 0.3);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
         }
 
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
         }
 
         .btn-outline {
@@ -218,34 +228,89 @@
         .btn-outline:hover {
             border-color: var(--primary);
             color: var(--primary);
+            background: rgba(255,255,255,0.8);
         }
 
-        .hero-card-img {
-            background: white;
-            padding: 20px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid var(--border-color);
-            text-align: center;
+        .trust-badges {
+            display: flex;
+            gap: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
         }
 
-        .hero-card-img img {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            border-radius: 16px;
-        }
-
-        .doctor-name {
-            margin-top: 15px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .doctor-spec {
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 0.9rem;
+            font-weight: 600;
             color: var(--text-gray);
+        }
+
+        .trust-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Hero Authority Box (Sin foto de doctor) */
+        .authority-card {
+            background: white;
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .authority-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .authority-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .authority-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-box h4 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-box span {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-weight: 600;
         }
 
         /* ===== SECCIONES GENERALES ===== */
@@ -260,7 +325,7 @@
         }
 
         .section-title span {
-            color: var(--accent);
+            color: var(--accent-hover);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -281,55 +346,72 @@
             font-size: 1.05rem;
         }
 
-        /* ===== ESPECIALIDADES DESTACADAS ===== */
+        /* ===== PILARES / ESPECIALIDADES ===== */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-bottom: 60px;
         }
 
         .feature-card {
             background: white;
-            padding: 35px 30px;
-            border-radius: 20px;
+            padding: 40px 30px;
+            border-radius: 24px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            box-shadow: var(--shadow-subtle);
             transition: var(--transition);
+            position: relative;
         }
 
         .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 35px rgba(30, 90, 82, 0.1);
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
         }
 
         .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(30, 90, 82, 0.1);
+            width: 65px;
+            height: 65px;
+            background: rgba(18, 78, 70, 0.08);
             color: var(--primary);
-            border-radius: 16px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
+            font-size: 1.6rem;
+            margin-bottom: 22px;
         }
 
         .feature-card h3 {
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: var(--text-dark);
         }
 
         .feature-card p {
             color: var(--text-gray);
             font-size: 0.95rem;
+            margin-bottom: 20px;
         }
 
-        /* ===== LISTA COMPLETA DE SERVICIOS ===== */
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+
+        .card-link:hover {
+            color: var(--accent-hover);
+            gap: 12px;
+        }
+
+        /* ===== CATÁLOGO DE SERVICIOS INTERACTIVOS ===== */
         .services-section {
             background: white;
             border-top: 1px solid var(--border-color);
@@ -339,64 +421,91 @@
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
-        .service-item {
+        .service-card-interactive {
             background: var(--bg-light);
-            padding: 22px 25px;
-            border-radius: 14px;
+            padding: 24px 28px;
+            border-radius: 18px;
             display: flex;
-            align-items: flex-start;
+            justify-content: space-between;
+            align-items: center;
             gap: 15px;
             border: 1px solid var(--border-color);
             transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
         }
 
-        .service-item:hover {
+        .service-card-interactive:hover {
             background: white;
-            border-color: var(--primary);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border-color: var(--whatsapp);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.12);
         }
 
-        .service-item i {
-            color: var(--accent);
-            font-size: 1.2rem;
-            margin-top: 3px;
-        }
-
-        .service-info h4 {
-            font-size: 1.05rem;
+        .service-content h4 {
+            font-size: 1.1rem;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             color: var(--text-dark);
+            transition: var(--transition);
         }
 
-        .service-info p {
+        .service-card-interactive:hover h4 {
+            color: var(--primary);
+        }
+
+        .service-content p {
             font-size: 0.88rem;
             color: var(--text-gray);
         }
 
-        /* ===== UBICACIÓN Y CONTACTO ===== */
+        .service-action-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(37, 211, 102, 0.1);
+            color: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .service-card-interactive:hover .service-action-icon {
+            background: var(--whatsapp);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* ===== SECCIÓN DE CONTACTO, UBICACIÓN Y QR ===== */
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.1fr 0.9fr;
             gap: 40px;
-            align-items: center;
+            align-items: stretch;
         }
 
         .contact-info {
             background: white;
-            padding: 40px;
-            border-radius: 24px;
+            padding: 45px;
+            border-radius: 28px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .contact-info h3 {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 800;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             color: var(--text-dark);
         }
 
@@ -410,15 +519,15 @@
         .contact-row i {
             color: var(--primary);
             font-size: 1.3rem;
-            background: rgba(30, 90, 82, 0.1);
-            padding: 12px;
-            border-radius: 12px;
+            background: rgba(18, 78, 70, 0.08);
+            padding: 14px;
+            border-radius: 14px;
         }
 
         .contact-row h4 {
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .contact-row p, .contact-row a {
@@ -432,49 +541,100 @@
             color: var(--primary);
         }
 
-        .social-links {
+        /* Social & QR Marketing Box */
+        .marketing-box {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 45px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-hover);
             display: flex;
-            gap: 15px;
-            margin-top: 30px;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
         }
 
-        .social-btn {
-            width: 45px;
-            height: 45px;
-            background: var(--bg-light);
-            border-radius: 50%;
+        .marketing-box h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .marketing-box p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            width: 170px;
+            margin: 0 auto 25px auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .qr-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .social-buttons-grid {
             display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-big-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 1.2rem;
-            border: 1px solid var(--border-color);
+            gap: 10px;
+            font-size: 0.95rem;
             transition: var(--transition);
         }
 
-        .social-btn:hover {
-            background: var(--primary);
+        .btn-ig {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
             color: white;
-            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(214, 36, 159, 0.3);
+        }
+
+        .btn-fb {
+            background-color: #1877F2;
+            color: white;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+        }
+
+        .social-big-btn:hover {
             transform: translateY(-3px);
+            filter: brightness(1.1);
         }
 
         .map-box {
-            border-radius: 24px;
+            border-radius: 28px;
             overflow: hidden;
             border: 1px solid var(--border-color);
-            height: 450px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            min-height: 480px;
+            box-shadow: var(--shadow-subtle);
         }
 
         /* ===== FOOTER ===== */
         footer {
-            background-color: #143d37;
+            background-color: var(--primary-dark);
             color: #94a3b8;
             text-align: center;
             padding: 40px 20px;
             font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
         footer span {
@@ -487,23 +647,23 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            background-color: #25D366;
+            background-color: var(--whatsapp);
             color: white;
-            width: 60px;
-            height: 60px;
+            width: 65px;
+            height: 65px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            font-size: 2.3rem;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
             z-index: 999;
             transition: var(--transition);
             text-decoration: none;
         }
 
         .whatsapp-float:hover {
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
 
         /* ===== RESPONSIVE ===== */
@@ -512,7 +672,7 @@
                 grid-template-columns: 1fr;
             }
             .hero-content h1 {
-                font-size: 2.8rem;
+                font-size: 2.6rem;
             }
             .nav-menu {
                 display: none;
@@ -548,9 +708,9 @@
             <ul class="nav-menu" id="nav-list">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#especialidades">Especialidades</a></li>
-                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#servicios">Tratamientos</a></li>
                 <li><a href="#contacto">Ubicación</a></li>
-                <li><a href="https://wa.me/524434755973?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20de%20valoración" target="_blank" class="nav-cta"><i class="fa-brands fa-whatsapp"></i> Agendar Cita</a></li>
+                <li><a href="https://wa.me/524434755973?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20de%20valoración%20general" target="_blank" class="nav-cta"><i class="fa-brands fa-whatsapp"></i> Agendar Cita</a></li>
             </ul>
         </div>
     </header>
@@ -560,21 +720,45 @@
         <div class="container hero-grid">
             <div class="hero-content">
                 <div class="badge-tag">
-                    <i class="fa-solid fa-star"></i> Odontología Estética y Restauradora
+                    <i class="fa-solid fa-star"></i> Odontología Estética y Restauradora Avanzada
                 </div>
-                <h1>Te ayudamos a recuperar <span>más que una sonrisa</span></h1>
-                <p>Especialistas en transformar tu confianza con tecnología de vanguardia, estética dental de alta gama y atención personalizada en Morelia.</p>
+                <h1>Diseñamos sonrisas que proyectan <span>éxito y confianza</span></h1>
+                <p>Tecnología de punta, biomateriales de alta gama y atención de excelencia clínica en Morelia para transformar tu imagen personal.</p>
+                
                 <div class="hero-btns">
-                    <a href="https://wa.me/524434755973?text=Hola,%20deseo%20agendar%20una%20valoración%20dental" target="_blank" class="btn btn-primary">
-                        <i class="fa-brands fa-whatsapp"></i> Agendar por WhatsApp
+                    <a href="https://wa.me/524434755973?text=Hola,%20deseo%20agendar%20una%20valoración%20estética%20dental" target="_blank" class="btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> Agendar Valoración por WhatsApp
                     </a>
-                    <a href="#servicios" class="btn btn-outline">Ver Todos los Servicios</a>
+                    <a href="#servicios" class="btn btn-outline">Ver Tratamientos</a>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Tecnología Digital</div>
+                    <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Garantía Estética</div>
+                    <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Cero Dolor</div>
                 </div>
             </div>
-            <div class="hero-card-img">
-                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Dr. Alejandro García">
-                <div class="doctor-name">Dr. Alejandro García</div>
-                <div class="doctor-spec">Rehabilitación Oral Estética & Diseño de Sonrisa</div>
+
+            <!-- Tarjeta de Autoridad y Confianza (Sustituye la foto del doctor) -->
+            <div class="authority-card">
+                <h3>Dr. Alejandro García</h3>
+                <p>Especialista en Rehabilitación Oral Estética & Alta Estética Dental.</p>
+                
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <h4>+10</h4>
+                        <span>Años de Experiencia</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>100%</h4>
+                        <span>Sonrisas Naturales</span>
+                    </div>
+                </div>
+
+                <div class="trust-item" style="color: var(--text-dark); background: var(--bg-light); padding: 12px; border-radius: 12px;">
+                    <i class="fa-solid fa-shield-halved" style="font-size: 1.5rem; color: var(--primary);"></i>
+                    <span>Diagnóstico clínico digital personalizado en tu primera cita.</span>
+                </div>
             </div>
         </div>
     </section>
@@ -582,177 +766,221 @@
     <!-- ESPECIALIDADES DESTACADAS -->
     <section id="especialidades" class="container">
         <div class="section-title">
-            <span>Alta Estética</span>
-            <h2>Especialidades Principales</h2>
-            <p>Procedimientos avanzados diseñados para devolver la armonía, función y estética natural a tus dientes.</p>
+            <span>Excelencia Clínica</span>
+            <h2>Pilares de Nuestra Especialidad</h2>
+            <p>Procedimientos de vanguardia orientados a restaurar la anatomía perfecta, funcionalidad y estética de tu boca.</p>
         </div>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                 <h3>Rehabilitación Oral Estética</h3>
-                <p>Soluciones integrales avanzadas que devuelven la salud, función y belleza natural a tu sonrisa completa.</p>
+                <p>Soluciones integrales de alto nivel para devolver la salud y la armonía estética a sonrisas completas.</p>
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20información%20sobre%20Rehabilitación%20Oral%20Estética" target="_blank" class="card-link">Agendar este tratamiento <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-face-grin-stars"></i></div>
                 <h3>Diseño de Sonrisa Digital</h3>
-                <p>Planificación computarizada milimétrica para visualizar el resultado perfecto antes de iniciar tu tratamiento.</p>
+                <p>Simulación por computadora milimétrica para que veas el cambio exacto de tu sonrisa antes de comenzar.</p>
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20información%20sobre%20Diseño%20de%20Sonrisa%20Digital" target="_blank" class="card-link">Agendar este tratamiento <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="feature-card">
                 <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
-                <h3>Carillas Dentales</h3>
-                <p>Delgadas láminas de alta estética para corregir forma, color y posición con resultados sumamente naturales.</p>
+                <h3>Carillas Dentales High-End</h3>
+                <p>Láminas de cerámica ultra delgadas para corregir color, forma y alineación con un realismo absoluto.</p>
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20información%20sobre%20Carillas%20Dentales" target="_blank" class="card-link">Agendar este tratamiento <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- LISTA COMPLETA DE SERVICIOS -->
+    <!-- LISTA COMPLETA DE SERVICIOS INTERACTIVOS (WHATSAPP DINÁMICO) -->
     <section id="servicios" class="services-section">
         <div class="container">
             <div class="section-title">
-                <span>Catálogo Completo</span>
-                <h2>Nuestros Servicios Profesionales</h2>
-                <p>Contamos con tratamientos especializados para cada necesidad de tu salud bucal.</p>
+                <span>Catálogo Especializado</span>
+                <h2>Selecciona un Tratamiento para Agendar</h2>
+                <p>Haz clic en cualquier servicio y conéctate de inmediato con nuestro consultorio vía WhatsApp para apartar tu lugar.</p>
             </div>
             <div class="services-grid">
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Limpieza%20dental%20con%20ultrasonido" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Limpieza dental con ultrasonido</h4>
-                        <p>Limpieza premium que incluye valoración clínica completa.</p>
+                        <p>Incluye valoración clínica completa.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Blanqueamiento%20dental" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Blanqueamiento dental</h4>
-                        <p>Incluye limpieza premium para un resultado radiante.</p>
+                        <p>Incluye limpieza premium para un tono radiante.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Carillas%20dentales" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Carillas dentales</h4>
-                        <p>Estética superior y máxima naturalidad para tus dientes.</p>
+                        <p>Estética superior y máxima naturalidad.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Ceromeros%20dentales" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Ceromeros dentales</h4>
-                        <p>Resinas modificadas con cerámica de gran durabilidad.</p>
+                        <p>Resinas modificadas con alta durabilidad.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Coronas%20totales" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Coronas totales</h4>
-                        <p>Protección y restauración estética de piezas dentales.</p>
+                        <p>Protección y restauración estética avanzada.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Incrustaciones%20estéticas" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Incrustaciones estéticas</h4>
-                        <p>Restauraciones parciales altamente estéticas y discretas.</p>
+                        <p>Restauraciones parciales discretas y fuertes.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Prótesis%20removible" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Prótesis removible</h4>
-                        <p>Soluciones funcionales y cómodas para reemplazo dental.</p>
+                        <p>Soluciones funcionales y cómodas.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Prótesis%20fija" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Prótesis fija</h4>
-                        <p>Puentes y estructuras fijas de gran resistencia y estética.</p>
+                        <p>Puentes y estructuras de alta resistencia.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Prótesis%20totales" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Prótesis totales</h4>
-                        <p>Placas totales cómodas y de aspecto completamente natural.</p>
+                        <p>Placas de aspecto completamente natural.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Implantes%20Dentales" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Implantes Dentales</h4>
-                        <p>La solución definitiva y fija para reemplazar dientes perdidos.</p>
+                        <p>La solución definitiva para dientes perdidos.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Endodoncia" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Endodoncia</h4>
-                        <p>Tratamiento de conductos sin dolor para salvar tus piezas.</p>
+                        <p>Tratamiento especializado y confortable.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Periodoncia" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Periodoncia</h4>
-                        <p>Cuidado especializado de las encías y soporte dental.</p>
+                        <p>Cuidado integral de la salud de tus encías.</p>
                     </div>
-                </div>
-                <div class="service-item">
-                    <i class="fa-solid fa-check-circle"></i>
-                    <div class="service-info">
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
+                <a href="https://wa.me/524434755973?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20Ortodoncia" target="_blank" class="service-card-interactive">
+                    <div class="service-content">
                         <h4>Ortodoncia</h4>
-                        <p>Alineación dental para una mordida perfecta y estética.</p>
+                        <p>Alineación dental para una mordida ideal.</p>
                     </div>
-                </div>
+                    <div class="service-action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                </a>
+
             </div>
         </div>
     </section>
 
-    <!-- UBICACIÓN Y CONTACTO -->
+    <!-- UBICACIÓN, MARKETING Y REDES SOCIALES -->
     <section id="contacto" class="container">
         <div class="contact-grid">
+            
             <div class="contact-info">
-                <h3>Visítanos en Consultorio</h3>
-                <p style="color: var(--text-gray); margin-bottom: 30px;">Agenda tu valoración y permite que el Dr. Alejandro García transforme tu sonrisa con profesionalismo.</p>
-                
-                <div class="contact-row">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <div>
-                        <h4>Ubicación</h4>
-                        <p>Morelia, Michoacán</p>
+                <div>
+                    <h3>Visítanos en Consultorio</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 30px;">Da el primer paso hacia tu nueva sonrisa. Estamos listos para atenderte con la más alta calidad en Morelia.</p>
+                    
+                    <div class="contact-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Morelia, Michoacán</p>
+                        </div>
                     </div>
-                </div>
-                <div class="contact-row">
-                    <i class="fa-solid fa-phone"></i>
-                    <div>
-                        <h4>Teléfono / WhatsApp</h4>
-                        <p>+52 443 475 5973</p>
+                    <div class="contact-row">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Atención Directa WhatsApp</h4>
+                            <p>+52 443 475 5973</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="social-links">
-                    <a href="https://www.instagram.com/dr.alejandro_garcia.vaz" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.facebook.com/share/1M6BR3X4qz/" target="_blank" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://wa.me/524434755973?text=Hola,%20deseo%20información" target="_blank" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <div style="background: var(--bg-light); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+                    <p style="font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-bottom: 5px;"><i class="fa-regular fa-clock"></i> Horarios de Atención</p>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Lunes a Viernes previa cita. ¡Escríbenos para confirmar disponibilidad!</p>
                 </div>
             </div>
             
-            <div class="map-box">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3756.19!2d-101.18!3d19.70!2m3!1f0!2f0!3f0!3m2!1f1024!2f768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDQyJzAwLjAiTiAxMDfCsDEwJzAwLjAiVw!5e0!3m2!1ses!2smx!4v1620000000000!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            <!-- Caja de Marketing con Código QR y Botones de Redes Sociales Optimizados -->
+            <div class="marketing-box">
+                <div>
+                    <h3>¡Conecta con Nosotros!</h3>
+                    <p>Escanea el código QR con tu celular para chatear directo al WhatsApp o síguenos en nuestras redes sociales para ver casos de éxito.</p>
+                    
+                    <!-- Código QR funcional integrado con API de generación de QR para el número de WhatsApp -->
+                    <div class="qr-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/524434755973?text=Hola,%20me%20gustaría%20agendar%20una%20cita" alt="QR WhatsApp Elite Studio Dental">
+                    </div>
+                    <span style="font-size: 0.82rem; color: #94a3b8; display: block; margin-bottom: 25px;">Escanea para agendar desde tu smartphone</span>
+                </div>
+
+                <div class="social-buttons-grid">
+                    <a href="https://www.instagram.com/dr.alejandro_garcia.vaz" target="_blank" class="social-big-btn btn-ig">
+                        <i class="fa-brands fa-instagram" style="font-size: 1.2rem;"></i> Instagram
+                    </a>
+                    <a href="https://www.facebook.com/share/1M6BR3X4qz/" target="_blank" class="social-big-btn btn-fb">
+                        <i class="fa-brands fa-facebook-f" style="font-size: 1.1rem;"></i> Facebook
+                    </a>
+                </div>
             </div>
+
+        </div>
+
+        <!-- Mapa de Google Maps separado abajo ocupando ancho completo -->
+        <div class="map-box" style="margin-top: 40px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3756.19!2d-101.18!3d19.70!2m3!1f0!2f0!3f0!3m2!1f1024!2f768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDQyJzAwLjAiTiAxMDfCsDEwJzAwLjAiVw!5e0!3m2!1ses!2smx!4v1620000000000!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p>&copy; 2026 Elite Studio Dental | Dr. Alejandro García. Todos los derechos reservados. | Morelia, Michoacán.</p>
+            <p>&copy; 2026 <span>Elite Studio Dental</span> | Dr. Alejandro García. Todos los derechos reservados. | Morelia, Michoacán.</p>
         </div>
     </footer>
 
     <!-- WHATSAPP FLOTANTE -->
-    <a href="https://wa.me/524434755973?text=Hola,%20me%20gustaría%20agendar%20una%20cita" target="_blank" class="whatsapp-float">
+    <a href="https://wa.me/524434755973?text=Hola,%20me%20gustaría%20agendar%20una%20cita%20general" target="_blank" class="whatsapp-float" title="Escríbenos por WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
